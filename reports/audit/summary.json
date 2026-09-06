@@ -1,0 +1,21 @@
+{
+  "raw_rows": 65060,
+  "expected_hourly_slots": 70128,
+  "missing_hourly_slots": 5068,
+  "usable_rows": 65060,
+  "coverage_pct": 92.77321469313256,
+  "duplicate_site_hours": 0,
+  "negative_values": 0,
+  "zero_values": 49,
+  "null_pm25_in_received_rows": 0,
+  "quality_codes": {
+    "0": 65060
+  },
+  "expected_station_days": 2922,
+  "days_ge18_hours": 2700,
+  "days_below18_hours": 222,
+  "earliest_wib": "2020-01-01T00:00:00+07:00",
+  "latest_wib": "2023-12-31T23:00:00+07:00",
+  "longest_missing_hours": 2357,
+  "audit_utc": "2026-09-06T16:08:22.499139+00:00"
+}

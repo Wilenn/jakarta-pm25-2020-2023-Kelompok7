@@ -1,0 +1,9 @@
+station_name,year_wib,split,expected_days,eligible_days
+Jakarta Pusat - US Embassy,2020,train,366,327
+Jakarta Pusat - US Embassy,2021,train,365,301
+Jakarta Pusat - US Embassy,2022,validation,365,291
+Jakarta Pusat - US Embassy,2023,test,365,317
+Jakarta Selatan - US Embassy,2020,train,366,300
+Jakarta Selatan - US Embassy,2021,train,365,341
+Jakarta Selatan - US Embassy,2022,validation,365,302
+Jakarta Selatan - US Embassy,2023,test,365,229

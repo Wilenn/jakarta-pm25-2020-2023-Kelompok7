@@ -1,0 +1,38 @@
+[
+  {
+    "year_wib": "2020",
+    "url": "https://ofmpub.epa.gov/rsig/rsigserver?SERVICE=wcs&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=airnow.pm25&FORMAT=ascii&TIME=2019-12-31T17%3A00%3A00Z%2F2020-12-31T16%3A59%3A59Z&BBOX=106.6%2C-6.5%2C107.1%2C-6.0",
+    "filename": "airnow_jakarta_2020.tsv",
+    "sha256": "9c25e5fddfc80a936954048fdc74505d155b87387477790c2ef10e3d914541b3",
+    "bytes": 2270975,
+    "downloaded_at_utc": "2026-09-06T15:33:26.349504+00:00",
+    "rows": 16947
+  },
+  {
+    "year_wib": "2021",
+    "url": "https://ofmpub.epa.gov/rsig/rsigserver?SERVICE=wcs&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=airnow.pm25&FORMAT=ascii&TIME=2020-12-31T17%3A00%3A00Z%2F2021-12-31T16%3A59%3A59Z&BBOX=106.6%2C-6.5%2C107.1%2C-6.0",
+    "filename": "airnow_jakarta_2021.tsv",
+    "sha256": "dfd3452d8f7683e5b914e76d228249094d752f964981519e35f06e3819592b2d",
+    "bytes": 2278881,
+    "downloaded_at_utc": "2026-09-06T15:34:12.279532+00:00",
+    "rows": 17006
+  },
+  {
+    "year_wib": "2022",
+    "url": "https://ofmpub.epa.gov/rsig/rsigserver?SERVICE=wcs&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=airnow.pm25&FORMAT=ascii&TIME=2021-12-31T17%3A00%3A00Z%2F2022-12-31T16%3A59%3A59Z&BBOX=106.6%2C-6.5%2C107.1%2C-6.0",
+    "filename": "airnow_jakarta_2022.tsv",
+    "sha256": "3d5546c664f15fe1224f7b22fd90e8b83b385a4e82af1805687461fd7c4d9ef2",
+    "bytes": 2243907,
+    "downloaded_at_utc": "2026-09-06T15:34:54.849890+00:00",
+    "rows": 16745
+  },
+  {
+    "year_wib": "2023",
+    "url": "https://ofmpub.epa.gov/rsig/rsigserver?SERVICE=wcs&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=airnow.pm25&FORMAT=ascii&TIME=2022-12-31T17%3A00%3A00Z%2F2023-12-31T16%3A59%3A59Z&BBOX=106.6%2C-6.5%2C107.1%2C-6.0",
+    "filename": "airnow_jakarta_2023.tsv",
+    "sha256": "0ed00502b778fc399a770b8f9c1956ee1cb98161a5c0cac5a4505c04786f738e",
+    "bytes": 1924585,
+    "downloaded_at_utc": "2026-09-06T15:36:59.159006+00:00",
+    "rows": 14362
+  }
+]

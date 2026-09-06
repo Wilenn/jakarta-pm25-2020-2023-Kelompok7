@@ -1,0 +1,16 @@
+
+EPA Airnow ground monitor measured atmospheric data accessed using RSIG.
+Airnow: https://www.airnowtech.org
+RSIG: https://www.epa.gov/rsig
+
+Data processing was done using the RSIG programs airnowserver and XDRConvert.
+airnowserver is used to subset (by variable, lon-lat box and time range)
+and reorganize/reformat and filter the data.
+XDRConvert is optionally used to reformat the data to other file formats.
+The list of original data files and the RSIG command used to process them
+are shown below.
+
+/data/tmp/airnow_temp.1770290
+
+/bin/cat /data/tmp/airnow_temp.1770290
+
