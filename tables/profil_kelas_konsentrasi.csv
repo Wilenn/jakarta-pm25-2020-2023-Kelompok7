@@ -1,0 +1,13 @@
+station_name,kelas,jam,pct
+Jakarta Pusat - US Embassy,0-12,3898,11.62125096893447
+Jakarta Pusat - US Embassy,12.1-35.4,16477,49.123486971558044
+Jakarta Pusat - US Embassy,35.5-55.4,8818,26.28942817959573
+Jakarta Pusat - US Embassy,55.5-150.4,4343,12.947945858923141
+Jakarta Pusat - US Embassy,150.5-250.4,6,0.017888020988611295
+Jakarta Pusat - US Embassy,>=250.5,0,0.0
+Jakarta Selatan - US Embassy,0-12,2612,8.287327876134272
+Jakarta Selatan - US Embassy,12.1-35.4,14060,44.60942953233073
+Jakarta Selatan - US Embassy,35.5-55.4,9190,29.157941493749604
+Jakarta Selatan - US Embassy,55.5-150.4,5632,17.869154134145568
+Jakarta Selatan - US Embassy,150.5-250.4,24,0.07614696363982486
+Jakarta Selatan - US Embassy,>=250.5,0,0.0

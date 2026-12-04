@@ -1,0 +1,15 @@
+# Data observasi tidak diunggah ke GitHub (hak redistribusi belum dipastikan)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Lingkungan Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Berkas sistem
+.DS_Store
+Thumbs.db

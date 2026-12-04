@@ -1,0 +1,62 @@
+{
+  "rows_total": 65060,
+  "files": [
+    {
+      "file": "airnow_jakarta_2020.tsv",
+      "rows_found": 16947,
+      "rows_match": true,
+      "sha256_match": true,
+      "columns_match_expected": true,
+      "same_header_as_first_file": true
+    },
+    {
+      "file": "airnow_jakarta_2021.tsv",
+      "rows_found": 17006,
+      "rows_match": true,
+      "sha256_match": true,
+      "columns_match_expected": true,
+      "same_header_as_first_file": true
+    },
+    {
+      "file": "airnow_jakarta_2022.tsv",
+      "rows_found": 16745,
+      "rows_match": true,
+      "sha256_match": true,
+      "columns_match_expected": true,
+      "same_header_as_first_file": true
+    },
+    {
+      "file": "airnow_jakarta_2023.tsv",
+      "rows_found": 14362,
+      "rows_match": true,
+      "sha256_match": true,
+      "columns_match_expected": true,
+      "same_header_as_first_file": true
+    }
+  ],
+  "schema_identical_across_files": true,
+  "unparseable_values": {
+    "pm25(ug/m3)": 0,
+    "LONGITUDE(deg)": 0,
+    "LATITUDE(deg)": 0,
+    "Timestamp(UTC)": 0
+  },
+  "duplicates": {
+    "duplikat kunci (site_code, timestamp_utc)": 0,
+    "duplikat seluruh kolom": 0,
+    "kunci duplikat lintas berkas tahunan": 0
+  },
+  "consistency_extra": {
+    "rows_outside_2020_2023_wib": 0,
+    "unknown_site_codes": [],
+    "siteName_without_qc_token": 0,
+    "siteName_pattern_variants": 1,
+    "timestamp_string_patterns": [
+      "9999-99-99T99:99:99-9999"
+    ]
+  },
+  "labels_in_data": [
+    "360JK1010001",
+    "360JK1010002"
+  ]
+}

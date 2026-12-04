@@ -1,0 +1,25 @@
+station,bulan,n_hari,rata_rata,median,simpangan_baku
+Jakarta Pusat,1,123,23.42,20.29,11.06
+Jakarta Pusat,2,112,21.33,18.92,8.93
+Jakarta Pusat,3,124,27.97,27.46,11.31
+Jakarta Pusat,4,118,30.52,30.21,11.63
+Jakarta Pusat,5,122,34.82,33.54,12.65
+Jakarta Pusat,6,113,42.8,43.67,11.46
+Jakarta Pusat,7,121,42.07,43.75,14.6
+Jakarta Pusat,8,122,41.48,40.92,10.67
+Jakarta Pusat,9,120,38.57,37.36,9.09
+Jakarta Pusat,10,100,38.91,39.33,12.11
+Jakarta Pusat,11,95,29.1,28.33,13.86
+Jakarta Pusat,12,121,24.78,23.71,11.23
+Jakarta Selatan,1,123,30.87,27.61,14.26
+Jakarta Selatan,2,109,26.78,24.08,11.97
+Jakarta Selatan,3,124,34.86,35.5,13.6
+Jakarta Selatan,4,118,36.2,36.9,14.16
+Jakarta Selatan,5,114,40.52,39.71,12.24
+Jakarta Selatan,6,76,52.45,52.71,13.55
+Jakarta Selatan,7,87,50.64,50.46,13.2
+Jakarta Selatan,8,95,44.25,40.08,13.48
+Jakarta Selatan,9,114,39.94,39.46,9.23
+Jakarta Selatan,10,108,40.1,39.17,11.37
+Jakarta Selatan,11,117,33.17,34.88,14.21
+Jakarta Selatan,12,124,29.23,29.55,13.62

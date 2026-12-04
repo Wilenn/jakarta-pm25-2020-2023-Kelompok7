@@ -17,21 +17,27 @@ Penelitian mengkaji distribusi serta pola temporal PM2.5, perbedaan dua stasiun 
 ## Dokumen
 
 - [Proposal PDF](docs/milestones/tugas-1/Tugas1_2410631250113_Waylend_Yutani_Kelompok07.pdf)
-- [Proposal Word](docs/milestones/tugas-1/Tugas1_2410631250113_Waylend_Yutani_Kelompok07.docx)
 - [Data card](docs/milestones/tugas-1/data-card.md)
 - [Draf Pendahuluan dan Tinjauan Pustaka artikel](docs/milestones/tugas-1/draf-artikel.md)
 - [Panduan push GitHub](docs/Panduan_Push_GitHub.md)
 - [Ringkasan audit](reports/audit/summary.json)
 
+## Status Tugas 2
+
+Kode akuisisi, profiling, cleaning, dan EDA tersedia (`src/`). Dokumen Tugas 2: [laporan PDF](docs/milestones/tugas-2/Tugas2_2410631250049_Fakhri_Hauzan_Akbar_Kelompok07.pdf), [kamus data](docs/milestones/tugas-2/kamus-data.md), [catatan cleaning](docs/milestones/tugas-2/catatan-cleaning.md), [revisi Tugas 1](docs/milestones/tugas-2/revisi-tugas-1.md), [draf artikel: Data dan Persiapan Data](docs/milestones/tugas-2/draf-artikel-data-dan-persiapan-data.md). Tabel ringkasan ada di `tables/`, gambar di `figures/`.
+
 ## Struktur
 
 ```text
 docs/milestones/tugas-1/  proposal, data card, artikel, catatan rilis
+docs/milestones/tugas-2/  kamus data, catatan cleaning, revisi Tugas 1
 metadata/                 manifest sumber, koordinat, provenance
 src/                      pengambilan data, pengolahan, fitur
 data/raw/                 unduhan lokal, diabaikan Git
 data/processed/           observasi olahan lokal, diabaikan Git
 reports/audit/            ringkasan mutu dan kelayakan sampel
+tables/                   tabel profiling dan EDA
+figures/                  gambar EDA
 notebooks/                ruang analisis tahap berikutnya
 models/                   model lokal tahap berikutnya
 ```
@@ -52,8 +58,10 @@ Jika sudah memiliki paket data lokal, salin hanya empat TSV dari folder `raw` pa
 
 ```bash
 python src/download_data.py
+python src/profile_data.py
 python src/prepare_data.py
 python src/build_features.py
+python src/eda.py
 ```
 
 Permintaan ke RSIG dilakukan berurutan dan dapat memerlukan beberapa menit per tahun. Jika snapshot sumber berubah, skrip menyimpan respons dengan akhiran `.changed.tsv` dan berhenti untuk pemeriksaan. Jangan mengganti manifest lama tanpa memperbarui audit serta laporan. Catatan unduhan baru disimpan di `data/raw/retrieval_log.json`; manifest snapshot tidak ditimpa.

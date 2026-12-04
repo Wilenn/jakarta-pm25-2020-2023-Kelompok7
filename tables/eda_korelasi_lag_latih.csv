@@ -1,0 +1,13 @@
+station,lag_hari,n_pasangan,pearson,spearman
+Jakarta Selatan,1,700,0.721,0.7127
+Jakarta Selatan,2,695,0.5688,0.5645
+Jakarta Selatan,3,691,0.5109,0.4953
+Jakarta Selatan,7,676,0.4715,0.4465
+Jakarta Selatan,14,665,0.3998,0.3791
+Jakarta Selatan,rata2_7_hari,670,0.6678,0.638
+Jakarta Pusat,1,698,0.7298,0.7293
+Jakarta Pusat,2,692,0.5944,0.6002
+Jakarta Pusat,3,689,0.5368,0.537
+Jakarta Pusat,7,677,0.4906,0.5009
+Jakarta Pusat,14,665,0.4405,0.4422
+Jakarta Pusat,rata2_7_hari,656,0.6841,0.6809

@@ -1,0 +1,5 @@
+file,rows_found,rows_manifest,rows_match,sha256_match,n_columns,columns_match_expected,columns_have_padding_spaces,columns_found,same_header_as_first_file
+airnow_jakarta_2020.tsv,16947,16947,True,True,6,True,False,Timestamp(UTC) | LONGITUDE(deg) | LATITUDE(deg) | STATION(-) | pm25(ug/m3) | SITE_NAME,True
+airnow_jakarta_2021.tsv,17006,17006,True,True,6,True,False,Timestamp(UTC) | LONGITUDE(deg) | LATITUDE(deg) | STATION(-) | pm25(ug/m3) | SITE_NAME,True
+airnow_jakarta_2022.tsv,16745,16745,True,True,6,True,False,Timestamp(UTC) | LONGITUDE(deg) | LATITUDE(deg) | STATION(-) | pm25(ug/m3) | SITE_NAME,True
+airnow_jakarta_2023.tsv,14362,14362,True,True,6,True,False,Timestamp(UTC) | LONGITUDE(deg) | LATITUDE(deg) | STATION(-) | pm25(ug/m3) | SITE_NAME,True

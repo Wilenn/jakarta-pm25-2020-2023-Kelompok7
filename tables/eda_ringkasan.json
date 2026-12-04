@@ -1,0 +1,128 @@
+{
+  "statistik": {
+    "Jakarta Pusat": {
+      "n_hari_target": 1391.0,
+      "n_hari_kalender": 1461,
+      "cakupan_hari_pct": 95.21,
+      "rata_rata": 32.97,
+      "median": 33.0,
+      "simpangan_baku": 13.77,
+      "minimum": 2.62,
+      "kuartil_1": 21.85,
+      "kuartil_3": 43.08,
+      "persentil_95": 56.19,
+      "maksimum": 70.75,
+      "skewness": 0.19
+    },
+    "Jakarta Selatan": {
+      "n_hari_target": 1309.0,
+      "n_hari_kalender": 1461,
+      "cakupan_hari_pct": 89.6,
+      "rata_rata": 37.37,
+      "median": 37.17,
+      "simpangan_baku": 14.82,
+      "minimum": 5.83,
+      "kuartil_1": 27.08,
+      "kuartil_3": 47.21,
+      "persentil_95": 62.58,
+      "maksimum": 90.12,
+      "skewness": 0.26
+    }
+  },
+  "perbandingan_stasiun": {
+    "n_hari_berpasangan": 1256.0,
+    "rata_rata_selisih_pusat_minus_selatan": -5.887,
+    "median_selisih": -4.583,
+    "simpangan_baku_selisih": 7.479,
+    "rata_rata_selisih_absolut": 6.942,
+    "korelasi_pearson": 0.867,
+    "korelasi_spearman": 0.868,
+    "persen_hari_pusat_lebih_tinggi": 17.516
+  },
+  "korelasi_lag_latih": [
+    {
+      "station": "Jakarta Selatan",
+      "lag_hari": 1,
+      "n_pasangan": 700,
+      "pearson": 0.721,
+      "spearman": 0.713
+    },
+    {
+      "station": "Jakarta Selatan",
+      "lag_hari": 2,
+      "n_pasangan": 695,
+      "pearson": 0.569,
+      "spearman": 0.564
+    },
+    {
+      "station": "Jakarta Selatan",
+      "lag_hari": 3,
+      "n_pasangan": 691,
+      "pearson": 0.511,
+      "spearman": 0.495
+    },
+    {
+      "station": "Jakarta Selatan",
+      "lag_hari": 7,
+      "n_pasangan": 676,
+      "pearson": 0.472,
+      "spearman": 0.447
+    },
+    {
+      "station": "Jakarta Selatan",
+      "lag_hari": 14,
+      "n_pasangan": 665,
+      "pearson": 0.4,
+      "spearman": 0.379
+    },
+    {
+      "station": "Jakarta Selatan",
+      "lag_hari": "rata2_7_hari",
+      "n_pasangan": 670,
+      "pearson": 0.668,
+      "spearman": 0.638
+    },
+    {
+      "station": "Jakarta Pusat",
+      "lag_hari": 1,
+      "n_pasangan": 698,
+      "pearson": 0.73,
+      "spearman": 0.729
+    },
+    {
+      "station": "Jakarta Pusat",
+      "lag_hari": 2,
+      "n_pasangan": 692,
+      "pearson": 0.594,
+      "spearman": 0.6
+    },
+    {
+      "station": "Jakarta Pusat",
+      "lag_hari": 3,
+      "n_pasangan": 689,
+      "pearson": 0.537,
+      "spearman": 0.537
+    },
+    {
+      "station": "Jakarta Pusat",
+      "lag_hari": 7,
+      "n_pasangan": 677,
+      "pearson": 0.491,
+      "spearman": 0.501
+    },
+    {
+      "station": "Jakarta Pusat",
+      "lag_hari": 14,
+      "n_pasangan": 665,
+      "pearson": 0.44,
+      "spearman": 0.442
+    },
+    {
+      "station": "Jakarta Pusat",
+      "lag_hari": "rata2_7_hari",
+      "n_pasangan": 656,
+      "pearson": 0.684,
+      "spearman": 0.681
+    }
+  ]
+}

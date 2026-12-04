@@ -1,0 +1,3 @@
+site_code,station_name,rows,unique_station_id,station_ids,unique_lon,unique_lat,max_abs_dev_lon_vs_dlh,max_abs_dev_lat_vs_dlh,parameter_codes,qc_codes,qc_missing_rows,timestamp_not_on_the_hour,earliest_wib,latest_wib
+360JK1010001,Jakarta Selatan - US Embassy,31518,1,4057,1,1,4.70000000092341e-05,2.299999999966218e-05,88101,0,0,0,2020-01-01T00:00:00+07:00,2023-12-31T23:00:00+07:00
+360JK1010002,Jakarta Pusat - US Embassy,33542,1,4058,1,1,0.0002490000000108239,8.200000000080365e-05,88101,0,0,0,2020-01-01T00:00:00+07:00,2023-12-31T23:00:00+07:00
