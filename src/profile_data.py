@@ -33,7 +33,7 @@ def sha256(path):
 
 
 def load_raw():
-    manifest = json.loads((ROOT / 'metadata/download_manifest.json').read_text())
+    manifest = json.loads((ROOT / 'metadata/download_manifest.json').read_text(encoding='utf-8'))
     frames, schema_rows = [], []
     for entry in manifest:
         path = RAW / entry['filename']

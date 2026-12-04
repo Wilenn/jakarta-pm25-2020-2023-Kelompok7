@@ -1,0 +1,42 @@
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\usepackage[a4paper,margin=2.54cm]{geometry}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{ragged2e}
+\usepackage{etoolbox}
+\captionsetup{font=small,labelformat=empty,justification=centering,singlelinecheck=true,skip=4pt}
+\setcounter{secnumdepth}{2}
+\titleformat{\section}{\normalsize\bfseries}{\thesection.}{1.6em}{\MakeUppercase}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{1.0em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.5em}
+\titlespacing*{\subsection}{0pt}{0.8em}{0.3em}
+\setlength{\parindent}{1.27cm}
+\setlength{\parskip}{0pt}
+\linespread{1.0}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Tugas Besar Mata Kuliah Pengantar Big Data}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[L]{\small Tugas Besar Mata Kuliah Pengantar Big Data}\fancyfoot[R]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\let\origfigure\figure
+\let\endorigfigure\endfigure
+\renewenvironment{figure}[1][]{\origfigure[H]}{\endorigfigure}
+\AtBeginEnvironment{longtable}{\small}
+\renewcommand{\arraystretch}{1.1}
+\newenvironment{judulid}{\par\centering\fontsize{14}{17}\selectfont\bfseries}{\par\vspace{2pt}}
+\newenvironment{juduen}{\par\centering\fontsize{14}{17}\selectfont\bfseries\itshape}{\par\vspace{10pt}}
+\newenvironment{penulis}{\par\centering\fontsize{11}{13.5}\selectfont}{\par\vspace{2pt}}
+\newenvironment{afiliasi}{\par\centering\fontsize{10}{12}\selectfont\itshape}{\par\vspace{10pt}}
+\newenvironment{abstrak}{\begin{list}{}{\leftmargin=1.5cm\rightmargin=1.5cm}\item\relax\fontsize{10}{12}\selectfont\setlength{\parindent}{0pt}\justifying}{\end{list}}
+\newenvironment{abstrakit}{\begin{abstrak}\itshape}{\end{abstrak}}
+\newenvironment{tengah}{\par\vspace{4pt}\centering\small}{\par\vspace{4pt}}
+\newenvironment{pustaka}{\setlength{\parindent}{-1.27cm}\setlength{\leftskip}{1.27cm}\setlength{\parskip}{3pt}\raggedright}{}
+\newenvironment{tanpaindent}{\setlength{\parindent}{0pt}}{}

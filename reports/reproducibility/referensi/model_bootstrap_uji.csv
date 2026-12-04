@@ -1,0 +1,5 @@
+model,skor_utama_MAE_uji,CI95_bawah,CI95_atas,selisih_vs_persistensi_rata2,selisih_CI95_bawah,selisih_CI95_atas,proporsi_bootstrap_lebih_baik_dari_persistensi
+persistence,7.305,6.5666,8.2162,,,,
+mean_train,12.1595,10.9124,13.4122,4.7762,3.174,6.4758,0.0
+linear,6.8516,6.2491,7.5801,-0.4795,-0.8994,-0.0308,0.9835
+rf,6.7388,6.1038,7.4554,-0.6083,-1.0157,-0.2186,0.9985

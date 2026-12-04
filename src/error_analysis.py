@@ -28,7 +28,7 @@ def save(fig, name):
 
 
 def main():
-    cfg = json.loads((TABLES / 'model_konfigurasi.json').read_text())
+    cfg = json.loads((TABLES / 'model_konfigurasi.json').read_text(encoding='utf-8'))
     sel = cfg['model_terpilih_keseluruhan']
     sel = 'linear' if sel == 'linear' else 'rf'
     tp = pd.read_csv(PROC / 'predictions/prediksi_uji_2023.csv', parse_dates=['date'])

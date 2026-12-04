@@ -18,7 +18,7 @@ Data berupa konsentrasi lingkungan per jam dan koordinat stasiun publik. Tidak a
 | Data hilang tidak acak | 5.068 jam hilang; celah 2.357 jam di Jakarta Selatan (Mei–Agustus 2023) | Celah dipertahankan; n dilaporkan | Uji Jakarta Selatan hanya 229 hari dan tanpa Juni–Agustus |
 | Aturan 18 jam dan syarat lag | Uji 2023 hanya 546 dari 730 stasiun–hari | Jumlah baris dilaporkan | Komposisi sampel bergeser |
 | Pergeseran antarstasiun awal 2020 | Selisih Pusat − Selatan ±14–15 µg/m³ lalu mengecil | Sensitivitas tanpa Jan–Jun 2020 | Tidak mengubah kesimpulan; MAE uji sedikit naik jika dikeluarkan |
-| Anomali Jakarta Pusat Juli 2022 | Nilai 2,6–4,8 µg/m³ pada 1–5 Juli 2022 | Sensitivitas tanpa 1–26 Juli 2022 | Perubahan skor kurang dari 0,04 µg/m³ dan pilihan model tidak berubah |
+| Anomali Jakarta Pusat Juli 2022 | Nilai 2,6–4,8 µg/m³ pada 1–5 Juli 2022 | Sensitivitas tanpa 1–26 Juli 2022 | Skor uji berubah kurang dari 0,01 µg/m³ dan skor validasi kurang dari 0,04 µg/m³; pilihan model tidak berubah |
 | **Galat sistematis pada hari tinggi** | Pada hari teramati > 50 µg/m³ model linear menyatakan terlalu rendah rata-rata 11,5 µg/m³; pada hari < 20 µg/m³ terlalu tinggi 6,7 | Dilaporkan sebagai temuan utama | **Model paling kurang andal justru pada hari berpolusi tinggi** |
 
 ## 4. Fairness

@@ -13,11 +13,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
-    manifest = json.loads((ROOT / 'metadata/download_manifest.json').read_text())
+    manifest = json.loads((ROOT / 'metadata/download_manifest.json').read_text(encoding='utf-8'))
     raw = ROOT / 'data/raw'
     raw.mkdir(parents=True, exist_ok=True)
     log_path = raw / 'retrieval_log.json'
-    log = json.loads(log_path.read_text()) if log_path.exists() else []
+    log = json.loads(log_path.read_text(encoding='utf-8')) if log_path.exists() else []
     for entry in manifest:
         dest = raw / entry['filename']
         if dest.exists():
@@ -36,7 +36,7 @@ def main():
         event = {'filename': dest.name, 'retrieved_at_utc': datetime.now(timezone.utc).isoformat(),
                  'sha256': digest, 'bytes': len(body), 'matches_snapshot': digest == entry['sha256']}
         log.append(event)
-        log_path.write_text(json.dumps(log, indent=2) + '\n')
+        log_path.write_text(json.dumps(log, indent=2) + '\n', encoding='utf-8')
         if digest != entry['sha256']:
             changed = dest.with_suffix('.changed.tsv')
             changed.write_bytes(body)

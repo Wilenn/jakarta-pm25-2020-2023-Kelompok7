@@ -1,0 +1,3 @@
+station,n_hari_target,n_hari_kalender,cakupan_hari_pct,rata_rata,median,simpangan_baku,minimum,kuartil_1,kuartil_3,persentil_95,maksimum,skewness
+Jakarta Pusat,1391.0,1461,95.21,32.97,33.0,13.77,2.62,21.85,43.08,56.19,70.75,0.19
+Jakarta Selatan,1309.0,1461,89.6,37.37,37.17,14.82,5.83,27.08,47.21,62.58,90.12,0.26

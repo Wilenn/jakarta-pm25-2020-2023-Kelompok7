@@ -1,89 +1,113 @@
-# Analisis dan prediksi PM2.5 Jakarta 2020–2023
+# Analisis dan Prediksi PM2.5 Jakarta 2020–2023
 
-Proyek Pengantar Big Data, Kelompok 7. Anggota: Waylend Yutani dan Fakhri Hauzan Akbar. Laporan individual yang tersedia pada Tugas 1 adalah milik Waylend Yutani, NIM 2410631250113.
+Final project mata kuliah **Pengantar Big Data**, Kelompok 7, Program Studi Sistem Informasi, Fakultas Ilmu Komputer, Universitas Singaperbangsa Karawang.
+Anggota: **Waylend Yutani** (2410631250113) dan **Fakhri Hauzan Akbar** (2410631250049).
 
-**Judul penelitian:** Analisis dan Prediksi Konsentrasi PM2.5 di DKI Jakarta Berdasarkan Data Historis Kualitas Udara Tahun 2020–2023.
+**Judul:** Analisis dan Prediksi Konsentrasi PM2.5 di DKI Jakarta Berdasarkan Data Historis Kualitas Udara Tahun 2020–2023.
 
-Studi menggunakan konsentrasi PM2.5 dalam µg/m³ pada dua lokasi pemantauan di Jakarta Pusat dan Jakarta Selatan. Sumbernya AirNow melalui EPA RSIG, dengan snapshot 6 September 2026. Cakupan dua stasiun tidak mewakili seluruh DKI Jakarta.
+Penelitian memakai konsentrasi PM2.5 per jam (µg/m³) dari dua lokasi pemantauan Kedutaan Amerika Serikat di Jakarta Pusat dan Jakarta Selatan, yang disalurkan AirNow melalui EPA RSIG (snapshot 6 September 2026). Dua stasiun ini tidak mewakili seluruh DKI Jakarta.
 
-## Status Tugas 1
+## Ringkasan hasil
 
-Proposal, data card, draf artikel, dan kode audit awal tersedia. Audit memperoleh 65.060 pengamatan per jam dari 70.128 slot kalender; sebanyak 2.700 stasiun–hari memenuhi aturan minimal 18 jam. Persyaratan fitur menghasilkan 1.269 baris latih, 593 validasi, dan 546 uji. Model belum dilatih dan tidak ada hasil akurasi yang diklaim. Dataset serta pertanyaan penelitian diajukan untuk persetujuan sebelum Tugas 2.
+| Pertanyaan | Temuan utama |
+| --- | --- |
+| PA1 Distribusi dan pola | Rata-rata harian 37,4 µg/m³ (Selatan) dan 33,0 µg/m³ (Pusat); puncak Juni–Agustus, terendah Januari–Februari; tertinggi pada malam hari. |
+| PA2 Perbandingan stasiun | 1.256 hari berpasangan, korelasi 0,87; Pusat rata-rata 5,9 µg/m³ lebih rendah. |
+| PA3 Riwayat konsentrasi | Korelasi lag 1 hari 0,72–0,73, turun ke 0,40–0,44 pada lag 14 hari. |
+| PA4 Peramalan 1 hari | Regresi linear terpilih di validasi 2022; uji 2023: MAE 6,85 µg/m³ vs 7,31 persistensi (−6,2%). Hari > 50 µg/m³ diremehkan. |
 
-## Pertanyaan dan rancangan
+## Luaran final
 
-Penelitian mengkaji distribusi serta pola temporal PM2.5, perbedaan dua stasiun pada tanggal yang sama, hubungan dengan riwayat konsentrasi, dan kemampuan model memprediksi satu hari ke depan. Baseline persistensi dan rata-rata latih dibandingkan dengan regresi linear serta Random Forest. Periode latih 2020–2021, validasi 2022, dan uji akhir 2023. Metrik utama adalah rata-rata MAE dua stasiun dengan bobot sama.
+| Luaran | Lokasi |
+| --- | --- |
+| **Artikel tugas besar (format template UAS)** | [`article/tugas-besar/`](article/tugas-besar/): sumber `.md`, PDF, dan Word |
+| Artikel jurnal Tugas 4 (sumber dan PDF) | [`article/artikel_final.md`](article/artikel_final.md), [`article/artikel_final.pdf`](article/artikel_final.pdf) |
+| **Dasbor** (KPI, grafik interaktif, sumber, definisi) | [`dashboard/index.html`](dashboard/index.html), dibangun oleh `src/build_dashboard.py` |
+| Pemetaan Lampiran A (luaran, struktur laporan, rubrik) | [`docs/milestones/tugas-besar/pemetaan-lampiran-a.md`](docs/milestones/tugas-besar/pemetaan-lampiran-a.md) |
+| Presentasi final | [`presentation/Presentasi_Kelompok07.pdf`](presentation/Presentasi_Kelompok07.pdf) (sumber `.pptx` di folder yang sama) |
+| Naskah video presentasi | [`docs/milestones/tugas-besar/naskah-video.md`](docs/milestones/tugas-besar/naskah-video.md) |
+| Laporan uji reproduksibilitas | [`docs/milestones/tugas-4/`](docs/milestones/tugas-4/laporan-uji-reproduksibilitas.md) |
+| Revisi Tugas 1–3 dan catatan rilis | [`docs/milestones/tugas-4/`](docs/milestones/tugas-4/) |
+| Kode | [`src/`](src/), [`run_all.py`](run_all.py) |
+| Tabel dan gambar | [`tables/`](tables/), [`figures/`](figures/) |
+| Audit mutu data | [`reports/audit/`](reports/audit/) |
+| Data card, kamus data, catatan cleaning, catatan eksperimen, penilaian risiko | [`docs/milestones/`](docs/milestones/) |
 
-## Dokumen
+## Menjalankan dari lingkungan kosong
 
-- [Proposal PDF](docs/milestones/tugas-1/Tugas1_2410631250113_Waylend_Yutani_Kelompok07.pdf)
-- [Data card](docs/milestones/tugas-1/data-card.md)
-- [Draf Pendahuluan dan Tinjauan Pustaka artikel](docs/milestones/tugas-1/draf-artikel.md)
-- [Panduan push GitHub](docs/Panduan_Push_GitHub.md)
-- [Ringkasan audit](reports/audit/summary.json)
+Dibutuhkan Python 3.12 (diuji juga pada 3.13) dan Git. Semua perintah dijalankan dari akar repositori.
 
-## Status Tugas 2
+```bash
+git clone https://github.com/Wilenn/jakarta-pm25-2020-2023-Kelompok7.git
+cd jakarta-pm25-2020-2023-Kelompok7
+python -m venv .venv
+source .venv/bin/activate              # Windows CMD: .venv\Scripts\activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements-modeling.txt
+python run_all.py
+```
 
-Kode akuisisi, profiling, cleaning, dan EDA tersedia (`src/`). Dokumen Tugas 2: [laporan PDF](docs/milestones/tugas-2/Tugas2_2410631250049_Fakhri_Hauzan_Akbar_Kelompok07.pdf), [kamus data](docs/milestones/tugas-2/kamus-data.md), [catatan cleaning](docs/milestones/tugas-2/catatan-cleaning.md), [revisi Tugas 1](docs/milestones/tugas-2/revisi-tugas-1.md), [draf artikel: Data dan Persiapan Data](docs/milestones/tugas-2/draf-artikel-data-dan-persiapan-data.md). Tabel ringkasan ada di `tables/`, gambar di `figures/`.
+Pengguna conda dapat memakai `conda env create -f environment.yml` lalu `conda activate pm25-jakarta`.
 
-## Status Tugas 3
+`run_all.py` menjalankan tahap berikut secara berurutan dan berhenti bila satu tahap gagal:
 
-Peramalan PM2.5 harian: baseline, regresi linear, dan Random Forest dengan pemilihan di validasi 2022 dan uji 2023. Kode: `src/model_utils.py`, `src/run_experiment.py`, `src/error_analysis.py`. Dokumen: [catatan eksperimen](docs/milestones/tugas-3/catatan-eksperimen.md), [penilaian risiko](docs/milestones/tugas-3/penilaian-risiko.md), [draf artikel: Metode dan Hasil](docs/milestones/tugas-3/draf-artikel-metode-hasil.md), [revisi Tugas 1 dan 2](docs/milestones/tugas-3/revisi-tugas-1-2.md). Laporan PDF Tugas 3 berada di folder yang sama.
+| Tahap | Skrip | Keluaran |
+| --- | --- | --- |
+| 1. Unduh dan verifikasi SHA-256 | `src/download_data.py` | `data/raw/*.tsv` |
+| 2. Profiling data mentah | `src/profile_data.py` | `tables/profil_*` |
+| 3. Cleaning, kalender WIB, target harian | `src/prepare_data.py` | `data/processed/`, `reports/audit/` |
+| 4. Fitur lag dan kelayakan | `src/build_features.py` | `data/processed/forecast_features.csv` |
+| 5. EDA | `src/eda.py` | `tables/eda_*`, `figures/01`–`07` |
+| 6. Model dan evaluasi | `src/run_experiment.py` | `tables/model_*` |
+| 7. Analisis galat | `src/error_analysis.py` | `tables/error_*`, `figures/08`–`12` |
+| 8. Dasbor | `src/build_dashboard.py` | `dashboard/index.html` |
+| 9. Verifikasi | `src/verify_reproduction.py` | `reports/reproducibility/hasil_verifikasi.md` |
 
-## Struktur
+Waktu jalan sekitar 5–10 menit di laptop biasa, ditambah beberapa menit per tahun untuk unduhan RSIG. Seed acak tetap (42), sehingga hasil identik dengan rujukan. Verifikasi membandingkan 11 tabel kunci dengan salinan rujukan di `reports/reproducibility/referensi/` pada toleransi 0,001 dan menulis status **LULUS** atau **BERBEDA**.
+
+Bila empat TSV sudah dimiliki (misalnya dari `Data_PM25_Untuk_Pengolahan_Lokal.zip` milik kelompok), salin keempatnya ke `data/raw/` lalu jalankan `python run_all.py --lewati-unduh`. Checksum tetap diperiksa.
+
+Untuk sekadar memeriksa bahwa dependensi dan path benar tanpa data asli, jalankan `python tests/smoke_test_sintetis.py`. Skrip ini menjalankan seluruh pipeline pada data sintetis di folder sementara dan tidak mengubah isi repositori.
+
+Untuk membangun ulang artikel (butuh pandoc dan TeX Live): `bash article/tugas-besar/build.sh` (PDF dan Word format template) atau `bash article/build_article.sh` (versi Tugas 4).
+
+## Pemecahan masalah
+
+| Gejala | Penyebab dan solusi |
+| --- | --- |
+| `download_data.py` gagal dengan HTTP 403 atau *timeout* | Jaringan kampus/kantor memblokir `ofmpub.epa.gov`. Coba jaringan lain, atau salin TSV dari paket lokal dan pakai `--lewati-unduh`. |
+| `Local checksum differs` atau `Checksum ... tidak cocok` | Berkas di `data/raw/` bukan snapshot 6 September 2026. Jangan ganti manifest; hapus berkas tersebut dan unduh/salin ulang. |
+| `Upstream snapshot changed` | Sumber RSIG mengubah isi. Respons disimpan sebagai `.changed.tsv` untuk ditinjau; pakai paket lokal untuk mereproduksi hasil artikel. |
+| `... belum ada. Jalankan ...` | Tahap sebelumnya belum dijalankan. Gunakan `run_all.py`. |
+| `UnicodeDecodeError` di Windows | Pastikan memakai versi rilis `final` atau jalankan `set PYTHONUTF8=1` sebelum skrip. |
+| Verifikasi `BERBEDA` dengan selisih sangat kecil | Biasanya versi pustaka berbeda. Pasang ulang dengan `requirements-modeling.txt` dan catat versinya di laporan. |
+
+## Struktur repositori
 
 ```text
-docs/milestones/tugas-1/  proposal, data card, artikel, catatan rilis
-docs/milestones/tugas-2/  kamus data, catatan cleaning, revisi Tugas 1
-docs/milestones/tugas-3/  catatan eksperimen, penilaian risiko, draf artikel
-metadata/                 manifest sumber, koordinat, provenance
-src/                      pengambilan data, pengolahan, fitur
-data/raw/                 unduhan lokal, diabaikan Git
-data/processed/           observasi olahan lokal, diabaikan Git
+article/                  artikel Tugas 4; article/tugas-besar/ artikel format template UAS
+dashboard/                dasbor HTML statis dari tabel hasil
+presentation/             presentasi final (PDF dan PPTX)
+src/                      kode akuisisi, pengolahan, EDA, model, verifikasi
+tests/                    uji asap pipeline dengan data sintetis
+data/raw/, data/processed/ data lokal (diabaikan Git, hanya .gitkeep)
+metadata/                 manifest unduhan + SHA-256, koordinat, provenance
 reports/audit/            ringkasan mutu dan kelayakan sampel
-tables/                   tabel profiling dan EDA
-figures/                  gambar EDA
-notebooks/                ruang analisis tahap berikutnya
-models/                   model lokal tahap berikutnya
+reports/reproducibility/  rujukan hasil rilis dan hasil verifikasi
+tables/, figures/         tabel ringkasan dan gambar
+docs/milestones/          dokumen Tugas 1–4
+run_all.py                satu perintah untuk seluruh pipeline
+requirements*.txt, environment.yml   lingkungan
 ```
 
-## Menjalankan pengolahan
+## Data, lisensi, dan sitasi
 
-Gunakan Python 3.12. Langkah ini tidak diperlukan hanya untuk mengunggah proposal. Dari akar proyek, buat lingkungan terpisah:
+Sumber data: [EPA RSIG](https://www.epa.gov/hesc/web-access-rsig-data) dengan parameter `airnow.pm25`. URL permintaan dan SHA-256 tersimpan di [`metadata/download_manifest.json`](metadata/download_manifest.json). Data AirNow bersifat awal menurut [penyedia](https://www.airnow.gov/about-the-data/) dan bukan data regulatori tersertifikasi. Baca [data card](docs/milestones/tugas-1/data-card.md) sebelum memakai data.
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-```
+Lisensi MIT pada [LICENSE](LICENSE) hanya berlaku untuk kode orisinal proyek, tidak untuk data pihak ketiga. Observasi mentah, olahan, dan prediksi tingkat baris tidak disertakan karena hak redistribusinya belum dipastikan.
 
-Pada Windows, gunakan `py -3.12 -m venv .venv` dan aktifkan melalui `.venv\Scripts\activate` di Command Prompt atau `source .venv/Scripts/activate` di Git Bash.
-
-Jika sudah memiliki paket data lokal, salin hanya empat TSV dari folder `raw` paket tersebut ke `data/raw/`. Jika belum, jalankan pengunduh. Pengunduh melewati berkas lokal yang checksum-nya cocok dan tidak memerlukan kunci API:
-
-```bash
-python src/download_data.py
-python src/profile_data.py
-python src/prepare_data.py
-python src/build_features.py
-python src/eda.py
-# Tugas 3 (butuh: pip install -r requirements-modeling.txt)
-python src/run_experiment.py
-python src/error_analysis.py
-```
-
-Permintaan ke RSIG dilakukan berurutan dan dapat memerlukan beberapa menit per tahun. Jika snapshot sumber berubah, skrip menyimpan respons dengan akhiran `.changed.tsv` dan berhenti untuk pemeriksaan. Jangan mengganti manifest lama tanpa memperbarui audit serta laporan. Catatan unduhan baru disimpan di `data/raw/retrieval_log.json`; manifest snapshot tidak ditimpa.
-
-`prepare_data.py` mengonversi UTC ke WIB, memeriksa duplikasi serta nilai, membentuk kalender lengkap, lalu menghasilkan target harian. `build_features.py` membentuk lag 1, 2, 3, 7, 14 hari, rata-rata tujuh hari sebelumnya, kalender siklis, dan indikator stasiun. Skrip fitur tidak melatih model.
-
-Ketergantungan pengolahan telah dicatat pada `requirements.txt`. `requirements-modeling.txt` memuat kebutuhan pemodelan Tugas 3; versi perangkat lunak eksperimen dicatat di `tables/model_konfigurasi.json`.
-
-## Asal, mutu, dan lisensi
-
-Dokumentasi sumber: [EPA RSIG](https://www.epa.gov/hesc/web-access-rsig-data). URL unduhan dan SHA-256 berada dalam [manifest](metadata/download_manifest.json). Data AirNow bersifat awal menurut [keterangan penyedia](https://www.airnow.gov/about-the-data/).
-
-Lisensi MIT pada [LICENSE](LICENSE) berlaku untuk kode orisinal proyek. Lisensi tersebut tidak melisensikan ulang data pihak ketiga atau menyatakan izin redistribusinya. Observasi mentah dan olahan tidak dimasukkan dalam paket repositori untuk GitHub; metadata dan ringkasan audit disediakan untuk penelusuran. Baca [data card](docs/milestones/tugas-1/data-card.md) sebelum menggunakan data.
+Hasil ini adalah evaluasi akademik berbasis arsip, bukan sistem peringatan dini atau penilaian kepatuhan baku mutu. Cara mengutip tersedia di [`CITATION.cff`](CITATION.cff).
 
 ## Versi pengumpulan
 
-Gunakan tag `tugas-1` setelah dokumen final di-commit. Langkah lengkap ada pada panduan. Setiap anggota mengunggah laporan individual melalui LMS dengan URL repositori dan tag kelompok yang sama. Folder ini belum otomatis terhubung ke akun GitHub.
+Tag per tugas: `tugas-1`, `tugas-2`, `tugas-3`, dan **`final`** untuk final project. Setiap anggota mencantumkan URL repositori dan URL release `final` yang sama di LMS. Langkah membuat tag ada di [panduan GitHub](docs/Panduan_Push_GitHub.md).

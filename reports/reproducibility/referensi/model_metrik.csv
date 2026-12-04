@@ -1,0 +1,25 @@
+tahap,model,kelompok,n,MAE,RMSE,R2,bias_mean_error,skor_utama_mae_2stasiun,penurunan_MAE_vs_persistensi_pct,dipilih_di_validasi
+validasi 2022 (latih 2020-2021),persistence,Jakarta Pusat,291,7.6299,10.1265,0.167,-0.0731,9.0632,,False
+validasi 2022 (latih 2020-2021),persistence,Jakarta Selatan,302,10.4966,13.4608,0.0809,-0.1002,9.0632,,False
+validasi 2022 (latih 2020-2021),persistence,Gabungan,593,9.0898,11.9415,0.2134,-0.0869,9.0632,,False
+validasi 2022 (latih 2020-2021),mean_train,Jakarta Pusat,291,10.637,12.8699,-0.3455,6.5219,10.989,-39.4125,False
+validasi 2022 (latih 2020-2021),mean_train,Jakarta Selatan,302,11.341,14.2673,-0.0326,2.5343,10.989,-8.0441,False
+validasi 2022 (latih 2020-2021),mean_train,Gabungan,593,10.9955,13.5995,-0.0202,4.4911,10.989,-20.9649,False
+validasi 2022 (latih 2020-2021),linear,Jakarta Pusat,291,7.332,9.4045,0.2815,1.4735,8.2846,3.9034,True
+validasi 2022 (latih 2020-2021),linear,Jakarta Selatan,302,9.2372,11.757,0.2988,0.856,8.2846,11.9982,True
+validasi 2022 (latih 2020-2021),linear,Gabungan,593,8.3023,10.6676,0.3723,1.159,8.2846,8.6639,True
+validasi 2022 (latih 2020-2021),rf,Jakarta Pusat,291,7.5318,9.6755,0.2395,1.5226,8.3361,1.2848,False
+validasi 2022 (latih 2020-2021),rf,Jakarta Selatan,302,9.1403,11.8,0.2937,-0.0129,8.3361,12.9212,False
+validasi 2022 (latih 2020-2021),rf,Gabungan,593,8.351,10.8098,0.3555,0.7406,8.3361,8.1281,False
+uji 2023 (latih 2020-2022),persistence,Jakarta Pusat,317,6.9663,9.0976,0.5819,-0.0454,7.305,,False
+uji 2023 (latih 2020-2022),persistence,Jakarta Selatan,229,7.6436,9.8448,0.463,-0.1381,7.305,,False
+uji 2023 (latih 2020-2022),persistence,Gabungan,546,7.2504,9.4182,0.5395,-0.0843,7.305,,False
+uji 2023 (latih 2020-2022),mean_train,Jakarta Pusat,317,13.0519,15.0509,-0.1444,-5.347,12.1595,-87.3561,False
+uji 2023 (latih 2020-2022),mean_train,Jakarta Selatan,229,11.2672,13.935,-0.0759,3.7014,12.1595,-47.407,False
+uji 2023 (latih 2020-2022),mean_train,Gabungan,546,12.3033,14.5933,-0.1057,-1.552,12.1595,-69.6922,False
+uji 2023 (latih 2020-2022),linear,Jakarta Pusat,317,6.4079,8.2218,0.6585,-1.3395,6.8516,8.0167,True
+uji 2023 (latih 2020-2022),linear,Jakarta Selatan,229,7.2953,9.0116,0.55,-0.0627,6.8516,4.5559,True
+uji 2023 (latih 2020-2022),linear,Gabungan,546,6.7801,8.562,0.6194,-0.804,6.8516,6.4865,True
+uji 2023 (latih 2020-2022),rf,Jakarta Pusat,317,6.3755,8.1382,0.6654,-0.4755,6.7388,8.4816,False
+uji 2023 (latih 2020-2022),rf,Jakarta Selatan,229,7.102,8.8623,0.5648,-0.2586,6.7388,7.0848,False
+uji 2023 (latih 2020-2022),rf,Gabungan,546,6.6802,8.4494,0.6293,-0.3845,6.7388,7.864,False

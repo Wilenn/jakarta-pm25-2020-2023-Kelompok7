@@ -35,7 +35,10 @@ def build_features(daily):
 
 
 def main():
-    daily = pd.read_csv(ROOT / 'data/processed/pm25_daily_wib_2020_2023.csv',
+    src = ROOT / 'data/processed/pm25_daily_wib_2020_2023.csv'
+    if not src.exists():
+        raise FileNotFoundError(f'{src} belum ada. Jalankan python src/prepare_data.py terlebih dahulu.')
+    daily = pd.read_csv(src,
                         dtype={'site_code': str})
     features = build_features(daily)
     features.to_csv(ROOT / 'data/processed/forecast_features.csv', index=False)

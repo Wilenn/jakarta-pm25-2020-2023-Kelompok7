@@ -29,7 +29,10 @@ RF_GRID = [{'n_estimators': n, 'max_depth': d, 'min_samples_leaf': l}
 
 
 def load_features():
-    df = pd.read_csv(PROC / 'forecast_features.csv', dtype={'site_code': str})
+    src = PROC / 'forecast_features.csv'
+    if not src.exists():
+        raise FileNotFoundError(f'{src} belum ada. Jalankan python src/build_features.py terlebih dahulu.')
+    df = pd.read_csv(src, dtype={'site_code': str})
     df['date'] = pd.to_datetime(df.date_wib)
     df['station'] = df.station_central.map(STATION_NAME)
     return df

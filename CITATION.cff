@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Jika memakai kode atau hasil ini, kutip sebagai berikut."
+title: "Analisis dan Prediksi Konsentrasi PM2.5 di DKI Jakarta Berdasarkan Data Historis Kualitas Udara Tahun 2020–2023"
+type: software
+authors:
+  - family-names: Yutani
+    given-names: Waylend
+    affiliation: "Program Studi Sistem Informasi, Universitas Singaperbangsa Karawang"
+  - family-names: Akbar
+    given-names: Fakhri Hauzan
+    affiliation: "Program Studi Sistem Informasi, Universitas Singaperbangsa Karawang"
+repository-code: "https://github.com/Wilenn/jakarta-pm25-2020-2023-Kelompok7"
+version: final
+license: MIT
+keywords:
+  - PM2.5
+  - Jakarta
+  - time series forecasting
+  - reproducibility

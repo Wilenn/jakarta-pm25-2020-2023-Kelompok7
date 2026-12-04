@@ -1,0 +1,11 @@
+# Alternatif untuk pengguna conda/mamba:
+#   conda env create -f environment.yml
+#   conda activate pm25-jakarta
+name: pm25-jakarta
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - -r requirements-modeling.txt

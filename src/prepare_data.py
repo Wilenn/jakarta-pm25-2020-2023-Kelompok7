@@ -8,11 +8,13 @@ root=Path(__file__).resolve().parents[1]
 base=root/'data/raw'
 out=root/'data'
 for p in [out,out/'processed',root/'reports/audit']:p.mkdir(parents=True,exist_ok=True)
-manifest=json.loads((root/'metadata/download_manifest.json').read_text())
+manifest=json.loads((root/'metadata/download_manifest.json').read_text(encoding='utf-8'))
 assert {m['year_wib'] for m in manifest}=={'2020','2021','2022','2023'},'Incomplete downloads'
 frames=[]
 for m in manifest:
- p=base/m['filename'];assert hashlib.sha256(p.read_bytes()).hexdigest()==m['sha256']
+ p=base/m['filename']
+ if not p.exists():raise FileNotFoundError(f'{p} belum ada. Jalankan python src/download_data.py atau salin empat TSV ke data/raw/ (lihat README).')
+ if hashlib.sha256(p.read_bytes()).hexdigest()!=m['sha256']:raise ValueError(f'Checksum {p.name} tidak cocok dengan manifest; jangan lanjutkan sebelum diperiksa.')
  d=pd.read_csv(p,sep='\t');d.columns=d.columns.str.strip();assert len(d)==m['rows']
  d['source_file']=p.name;frames.append(d)
 d=pd.concat(frames,ignore_index=True)
@@ -82,7 +84,7 @@ monthly.to_csv(root/'reports/audit/coverage_by_station_month.csv',index=False)
 pd.DataFrame(missing).sort_values('missing_hours',ascending=False).to_csv(root/'reports/audit/missing_intervals.csv',index=False)
 summary={'raw_rows':len(d),'expected_hourly_slots':len(grid),'missing_hourly_slots':int((~grid.record_present).sum()),'usable_rows':int(d.usable_for_daily.sum()),'coverage_pct':float(grid.usable_for_daily.mean()*100),'duplicate_site_hours':int(dups.sum()),'negative_values':int(d.pm25_ug_m3.lt(0).sum()),'zero_values':int(d.pm25_ug_m3.eq(0).sum()),'null_pm25_in_received_rows':int(d.pm25_ug_m3.isna().sum()),'quality_codes':{str(k):int(v) for k,v in d.qc_code.value_counts().items()},'expected_station_days':len(daily),'days_ge18_hours':int(daily.meets_18_hour_rule.sum()),'days_below18_hours':int((~daily.meets_18_hour_rule).sum()),'earliest_wib':d.timestamp_wib.min().isoformat(),'latest_wib':d.timestamp_wib.max().isoformat(),'longest_missing_hours':max(x['missing_hours'] for x in missing),'audit_utc':datetime.now(timezone.utc).isoformat()}
 # Preserve the source snapshot manifest unchanged.
-(root/'reports/audit/summary.json').write_text(json.dumps(summary,indent=2))
+(root/'reports/audit/summary.json').write_text(json.dumps(summary,indent=2),encoding='utf-8')
 # Source provenance is already included in metadata/.
 # Independent spot-check of an aggregated station-day using stdlib CSV and math.fsum.
 first=daily[daily.hours_usable.eq(24)].iloc[0]
@@ -93,6 +95,6 @@ assert audit.received_hours.sum()==len(d)
 assert sum(x['missing_hours'] for x in missing)==summary['missing_hourly_slots']
 assert daily.loc[~daily.meets_18_hour_rule,'pm25_daily_ug_m3'].isna().all()
 for p in [out/'processed/pm25_hourly_wib_2020_2023.csv',out/'processed/pm25_daily_wib_2020_2023.csv']:
- with p.open() as f:n=sum(1 for _ in csv.reader(f))-1
+ with p.open(encoding='utf-8',newline='') as f:n=sum(1 for _ in csv.reader(f))-1
  assert n==(len(grid) if 'hourly' in p.name else len(daily))
 print(json.dumps(summary,indent=2));print(audit.to_string(index=False))

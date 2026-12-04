@@ -1,4 +1,3 @@
-# Dipakai pada Tugas 3. Versi perangkat lunak eksperimen: lihat tables/model_konfigurasi.json.
+# Dependensi pemodelan Tugas 3. Memasang ini juga memasang requirements.txt.
 -r requirements.txt
 scikit-learn==1.9.1
-matplotlib>=3.9,<4
