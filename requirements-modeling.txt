@@ -1,4 +1,4 @@
-# Planned for Task 2; no model has been trained in Task 1.
+# Dipakai pada Tugas 3. Versi perangkat lunak eksperimen: lihat tables/model_konfigurasi.json.
 -r requirements.txt
-scikit-learn>=1.5,<2
+scikit-learn==1.9.1
 matplotlib>=3.9,<4

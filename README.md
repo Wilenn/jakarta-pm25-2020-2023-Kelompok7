@@ -26,11 +26,16 @@ Penelitian mengkaji distribusi serta pola temporal PM2.5, perbedaan dua stasiun 
 
 Kode akuisisi, profiling, cleaning, dan EDA tersedia (`src/`). Dokumen Tugas 2: [laporan PDF](docs/milestones/tugas-2/Tugas2_2410631250049_Fakhri_Hauzan_Akbar_Kelompok07.pdf), [kamus data](docs/milestones/tugas-2/kamus-data.md), [catatan cleaning](docs/milestones/tugas-2/catatan-cleaning.md), [revisi Tugas 1](docs/milestones/tugas-2/revisi-tugas-1.md), [draf artikel: Data dan Persiapan Data](docs/milestones/tugas-2/draf-artikel-data-dan-persiapan-data.md). Tabel ringkasan ada di `tables/`, gambar di `figures/`.
 
+## Status Tugas 3
+
+Peramalan PM2.5 harian: baseline, regresi linear, dan Random Forest dengan pemilihan di validasi 2022 dan uji 2023. Kode: `src/model_utils.py`, `src/run_experiment.py`, `src/error_analysis.py`. Dokumen: [catatan eksperimen](docs/milestones/tugas-3/catatan-eksperimen.md), [penilaian risiko](docs/milestones/tugas-3/penilaian-risiko.md), [draf artikel: Metode dan Hasil](docs/milestones/tugas-3/draf-artikel-metode-hasil.md), [revisi Tugas 1 dan 2](docs/milestones/tugas-3/revisi-tugas-1-2.md). Laporan PDF Tugas 3 berada di folder yang sama.
+
 ## Struktur
 
 ```text
 docs/milestones/tugas-1/  proposal, data card, artikel, catatan rilis
 docs/milestones/tugas-2/  kamus data, catatan cleaning, revisi Tugas 1
+docs/milestones/tugas-3/  catatan eksperimen, penilaian risiko, draf artikel
 metadata/                 manifest sumber, koordinat, provenance
 src/                      pengambilan data, pengolahan, fitur
 data/raw/                 unduhan lokal, diabaikan Git
@@ -62,13 +67,16 @@ python src/profile_data.py
 python src/prepare_data.py
 python src/build_features.py
 python src/eda.py
+# Tugas 3 (butuh: pip install -r requirements-modeling.txt)
+python src/run_experiment.py
+python src/error_analysis.py
 ```
 
 Permintaan ke RSIG dilakukan berurutan dan dapat memerlukan beberapa menit per tahun. Jika snapshot sumber berubah, skrip menyimpan respons dengan akhiran `.changed.tsv` dan berhenti untuk pemeriksaan. Jangan mengganti manifest lama tanpa memperbarui audit serta laporan. Catatan unduhan baru disimpan di `data/raw/retrieval_log.json`; manifest snapshot tidak ditimpa.
 
 `prepare_data.py` mengonversi UTC ke WIB, memeriksa duplikasi serta nilai, membentuk kalender lengkap, lalu menghasilkan target harian. `build_features.py` membentuk lag 1, 2, 3, 7, 14 hari, rata-rata tujuh hari sebelumnya, kalender siklis, dan indikator stasiun. Skrip fitur tidak melatih model.
 
-Ketergantungan pengolahan telah dicatat pada `requirements.txt`. `requirements-modeling.txt` hanya merupakan kebutuhan rencana Tugas 2; versi persis lingkungan pemodelan perlu dibekukan ketika eksperimen dilakukan.
+Ketergantungan pengolahan telah dicatat pada `requirements.txt`. `requirements-modeling.txt` memuat kebutuhan pemodelan Tugas 3; versi perangkat lunak eksperimen dicatat di `tables/model_konfigurasi.json`.
 
 ## Asal, mutu, dan lisensi
 

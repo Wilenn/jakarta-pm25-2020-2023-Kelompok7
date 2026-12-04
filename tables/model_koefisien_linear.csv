@@ -1,0 +1,12 @@
+fitur,koefisien_(lag dan rata2 terstandardisasi)
+lag_1,7.6853
+lag_2,-0.5505
+lag_3,0.2041
+lag_7,0.385
+lag_14,0.0734
+mean_previous_7_days,2.5476
+month_sin,1.0269
+month_cos,-2.9893
+weekday_sin,-0.6481
+weekday_cos,-0.7826
+station_central,-1.5473

@@ -1,0 +1,147 @@
+{
+  "versi_data": "snapshot AirNow/EPA RSIG 6 September 2026; checksum pada metadata/download_manifest.json",
+  "seed_global": 42,
+  "seed_rf_stabilitas": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    42
+  ],
+  "seed_bootstrap": 42,
+  "fitur": [
+    "lag_1",
+    "lag_2",
+    "lag_3",
+    "lag_7",
+    "lag_14",
+    "mean_previous_7_days",
+    "month_sin",
+    "month_cos",
+    "weekday_sin",
+    "weekday_cos",
+    "station_central"
+  ],
+  "target": "pm25_daily_ug_m3",
+  "pembagian": {
+    "latih": "2020-2021",
+    "validasi": "2022",
+    "uji": "2023",
+    "n_latih": 1269,
+    "n_validasi": 593,
+    "n_latih_ulang_2020_2022": 1862,
+    "n_uji": 546
+  },
+  "grid_rf": [
+    {
+      "n_estimators": 200,
+      "max_depth": 5,
+      "min_samples_leaf": 1
+    },
+    {
+      "n_estimators": 200,
+      "max_depth": 5,
+      "min_samples_leaf": 3
+    },
+    {
+      "n_estimators": 200,
+      "max_depth": 5,
+      "min_samples_leaf": 5
+    },
+    {
+      "n_estimators": 200,
+      "max_depth": 10,
+      "min_samples_leaf": 1
+    },
+    {
+      "n_estimators": 200,
+      "max_depth": 10,
+      "min_samples_leaf": 3
+    },
+    {
+      "n_estimators": 200,
+      "max_depth": 10,
+      "min_samples_leaf": 5
+    },
+    {
+      "n_estimators": 200,
+      "max_depth": null,
+      "min_samples_leaf": 1
+    },
+    {
+      "n_estimators": 200,
+      "max_depth": null,
+      "min_samples_leaf": 3
+    },
+    {
+      "n_estimators": 200,
+      "max_depth": null,
+      "min_samples_leaf": 5
+    },
+    {
+      "n_estimators": 500,
+      "max_depth": 5,
+      "min_samples_leaf": 1
+    },
+    {
+      "n_estimators": 500,
+      "max_depth": 5,
+      "min_samples_leaf": 3
+    },
+    {
+      "n_estimators": 500,
+      "max_depth": 5,
+      "min_samples_leaf": 5
+    },
+    {
+      "n_estimators": 500,
+      "max_depth": 10,
+      "min_samples_leaf": 1
+    },
+    {
+      "n_estimators": 500,
+      "max_depth": 10,
+      "min_samples_leaf": 3
+    },
+    {
+      "n_estimators": 500,
+      "max_depth": 10,
+      "min_samples_leaf": 5
+    },
+    {
+      "n_estimators": 500,
+      "max_depth": null,
+      "min_samples_leaf": 1
+    },
+    {
+      "n_estimators": 500,
+      "max_depth": null,
+      "min_samples_leaf": 3
+    },
+    {
+      "n_estimators": 500,
+      "max_depth": null,
+      "min_samples_leaf": 5
+    }
+  ],
+  "rf_terbaik_validasi": {
+    "n_estimators": 200,
+    "max_depth": 5,
+    "min_samples_leaf": 3
+  },
+  "model_terpilih_keseluruhan": "linear",
+  "skor_utama_validasi_terpilih": 8.28462952481402,
+  "aturan_seri": "MAE validasi sama hingga 3 desimal -> model lebih sederhana",
+  "bootstrap": {
+    "ulangan": 2000,
+    "panjang_blok_hari": 7,
+    "unit": "tanggal kalender dibagi kedua stasiun"
+  },
+  "versi_perangkat_lunak": {
+    "python": "3.12.3",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6"
+  }
+}
